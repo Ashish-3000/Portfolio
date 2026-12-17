@@ -43,7 +43,6 @@ const projects = [
     summary: "Save links from the web, phone or Chrome and ask questions about your collection.",
     detail: "I combined keyword and vector search using reciprocal rank fusion. The model cites numbered results, and the server maps them back to saved links, discarding invalid or duplicate references.",
     url: "https://www.recallio.app/",
-    link: "Visit Recallio",
   },
   {
     no: "02",
@@ -52,7 +51,6 @@ const projects = [
     summary: "See when a YouTube video will finish at your current playback speed.",
     detail: "The extension recalculates the remaining time and estimated finish time as you seek or change speed, directly inside the YouTube player.",
     url: "https://chromewebstore.google.com/detail/true-watch-time/ipilpgmkckmlbkecadjdbdhlhkipdnip",
-    link: "Chrome Web Store",
   },
   {
     no: "03",
@@ -73,27 +71,17 @@ const projects = [
 export default function Resume() {
   return (
     <section id="resume" className={styles.resume} aria-label="Résumé">
-      <header className={styles.header}>
-        <div>
-          <p className={styles.kicker}>Bengaluru, India</p>
-          <h2 className={styles.name}>Backend<br />Engineer</h2>
-        </div>
-        <p className={styles.summary}>
-          I’m Ashish. At Apna, I work on what happens after someone taps Apply, from keeping applications safe during outages to delivering interview feedback.
-        </p>
-      </header>
-
       <section id="experience" className={styles.section} aria-labelledby="experience-title">
-        <h3 id="experience-title" className={styles.sectionTitle}>
+        <h2 id="experience-title" className={styles.sectionTitle}>
           Experience
-        </h3>
+        </h2>
         <ol className={styles.jobs}>
           {experience.map((job) => (
             <li key={job.company} className={styles.job}>
               <div className={styles.jobHead}>
-                <h4 className={styles.jobRole}>
-                  {job.role} <span className={styles.company}>{job.company}</span>
-                </h4>
+                <h3 className={styles.jobRole}>
+                  {job.company} <span className={styles.company}>{job.role}</span>
+                </h3>
                 <p className={styles.meta}>
                   {job.period}
                 </p>
@@ -109,9 +97,9 @@ export default function Resume() {
       </section>
 
       <section id="projects" className={styles.section} aria-labelledby="projects-title">
-        <h3 id="projects-title" className={styles.sectionTitle}>
+        <h2 id="projects-title" className={styles.sectionTitle}>
           Projects
-        </h3>
+        </h2>
         <div className={styles.projects}>
           {projects.map((project) => (
             <Project key={project.title} {...project} />
@@ -121,7 +109,7 @@ export default function Resume() {
 
       <section className={styles.section} aria-label="Skills and education">
         <div className={styles.job}>
-          <h3 className={styles.sectionTitle}>Skills</h3>
+          <h2 className={styles.sectionTitle}>Skills</h2>
           <div className={styles.skills}>
             <p>Go, Java, TypeScript, JavaScript, Dropwizard, Node.js, React and Next.js</p>
             <p>PostgreSQL, Redis, Kafka, Elasticsearch, AWS Lambda, Kinesis and CloudWatch</p>
@@ -129,7 +117,7 @@ export default function Resume() {
           </div>
         </div>
         <div className={styles.job}>
-          <h3 className={styles.sectionTitle}>Education</h3>
+          <h2 className={styles.sectionTitle}>Education</h2>
           <div>
             <p className={styles.jobRole}>Army Institute of Technology, Pune</p>
             <p className={styles.company}>B.E. in Information Technology</p>
@@ -139,7 +127,7 @@ export default function Resume() {
       </section>
 
       <footer id="contact" className={styles.footer}>
-        <h3 className={styles.sectionTitle}>Contact</h3>
+        <h2 className={styles.sectionTitle}>Contact</h2>
         <p>
           <a href="mailto:ashish02singh03@gmail.com" className={styles.email}>
             <Mail aria-hidden="true" strokeWidth={1.6} /> Email me

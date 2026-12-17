@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight, RotateCcw } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Play, Github, Linkedin, Mail } from "lucide-react";
 import { animate } from "motion/mini";
+import ApplyFlow from "./ApplyFlow";
 import s from "./Intro.module.css";
 
 export default function Intro() {
@@ -23,7 +24,6 @@ export default function Intro() {
     let controls: ReturnType<typeof animate>[] = [];
 
     const stop = () => {
-      copy.removeAttribute("data-pending");
       run++;
       for (const control of controls) control.cancel();
       controls = [];
@@ -45,7 +45,9 @@ export default function Intro() {
       }
       if (current !== run) return;
       if (automatic && performance.now() - start > 850) return stop();
-      copy.removeAttribute("data-pending");
+      if (automatic) {
+        try { sessionStorage.setItem("intro-played", "1"); } catch { /* Storage is optional. */ }
+      }
       layer.hidden = false;
       const light = layer.querySelector("[data-light]")!;
       const sparks = layer.querySelectorAll("i");
@@ -78,8 +80,15 @@ export default function Intro() {
     }
     document.addEventListener("visibilitychange", stop, options);
     reduced.addEventListener("change", stop, options);
-    if (!location.hash && !window.scrollY) void play(true);
-    else stop();
+    if (!location.hash && !window.scrollY && !reduced.matches) {
+      try {
+        if (!sessionStorage.getItem("intro-played")) {
+          void play(true);
+        }
+      } catch {
+        // Keep the portfolio immediately accessible when storage is disabled.
+      }
+    }
     return () => {
       events.abort();
       replay.current = null;
@@ -90,29 +99,37 @@ export default function Intro() {
   return (
     <section id="top" className={s.stage} aria-label="Introduction">
       <header>
-        <a className={s.mark} href="#top" aria-label="Ashish Singh">AS<span>.</span></a>
+        <a className={s.mark} href="#top" aria-label="Ashish Singh">as<span>.</span></a>
         <nav aria-label="Portfolio">
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
         </nav>
+        <a className={s.resume} href="/Ashish-Singh.pdf" target="_blank" rel="noopener">Résumé <ArrowUpRight size={16} /></a>
       </header>
-      <div className={s.content} ref={title} data-pending="">
-        <p>Backend Engineer <span>/</span> Bengaluru, India</p>
-        <h1>Ashish Singh</h1>
-        <div className={s.actions}>
-          <a href="#experience">Explore work <ArrowDown size={17} /></a>
-          <a href="/Ashish-Singh.pdf" target="_blank" rel="noopener">Résumé <ArrowUpRight size={18} /></a>
+      <div className={s.hero} ref={title}>
+        <div className={s.content}>
+          <p className={s.location}>Bengaluru, India</p>
+          <h1>Ashish Singh<span>.</span></h1>
+          <h2>Backend Engineer</h2>
+          <p className={s.lead}>I build reliable APIs and event pipelines. At Apna, I designed the write path for <strong>about 340,000 applications a day</strong>.</p>
+          <div className={s.actions}>
+            <a href="#projects">View projects <ArrowDownRight size={18} /></a>
+            <a href="https://github.com/Ashish-3000" aria-label="GitHub"><Github /></a>
+            <a href="https://www.linkedin.com/in/ashish-sing/" aria-label="LinkedIn"><Linkedin /></a>
+            <a href="mailto:ashish02singh03@gmail.com" aria-label="Email Ashish"><Mail /></a>
+          </div>
         </div>
+        <ApplyFlow />
       </div>
       <div ref={scene} className={s.scene} aria-hidden="true" hidden>
         <div data-light />
         {Array.from({ length: 28 }, (_, i) => <i key={i} />)}
       </div>
       <div className={s.bottom}>
-        <p>SDE II at Apna</p>
+        <p>Go <span>/</span> Java <span>/</span> PostgreSQL <span>/</span> Kafka</p>
         <button onClick={() => replay.current?.()}
-          aria-label="Replay introduction"><RotateCcw size={16} /> Replay intro</button>
+          aria-label="Replay introduction"><Play size={13} /> Play intro</button>
       </div>
     </section>
   );

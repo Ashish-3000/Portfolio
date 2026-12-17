@@ -1,68 +1,6 @@
-.stage {
-  --edge: clamp(20px, 5vw, 100px);
-  position: relative;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  height: max(430px, 100svh);
-  background: linear-gradient(transparent 74%, #080b0e 100%),
-    url(/horizon.webp) center / cover no-repeat #080b0e;
-}
-.stage header, .bottom, .stage nav, .actions, .actions a, .bottom button {
-  display: flex;
-  align-items: center;
-}
-.stage header, .bottom {
-  position: absolute;
-  left: var(--edge);
-  right: var(--edge);
-  justify-content: space-between;
-  z-index: 2;
-}
-.stage header { top: max(16px, 3svh); }
-.mark { font: 400 34px/1 Anton, sans-serif; letter-spacing: -.03em; }
-.mark span, .content p span { color: #ff955b; }
-.stage nav { gap: clamp(15px, 3vw, 50px); font-size: clamp(13px, 1.15vw, 18px); }
-.stage nav a, .bottom button { padding-block: 12px; }
-.stage a, .bottom button { transition: color .24s, background-color .24s; }
-.stage nav a:hover, .bottom button:hover { color: #ff955b; }
-.content {
-  text-align: center;
-  position: relative;
-  top: -7svh;
-}
-.content p, .bottom {
-  font: 500 clamp(11px, 1vw, 16px)/1.5 var(--font-geist-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-}
-.content p span { margin: 0 .55em; }
-.content h1 {
-  font-size: min(13.8vw, 22svh);
-  font-weight: 550;
-  line-height: 1.09;
-  letter-spacing: -.078em;
-  margin: .1em 0 .24em;
-  text-shadow: 0 4px 30px #2e100c44;
-}
-.actions { justify-content: center; gap: 12px; }
-.actions a {
-  gap: 14px;
-  padding: 14px 24px;
-  background: #fff3dc;
-  color: #14151a;
-  border-radius: 50px;
-  font-size: clamp(14px, 1.1vw, 18px);
-  font-weight: 600;
-}
-.actions a + a { background: #161417ed; color: #fff3dc; }
-.actions a:hover { background: #ffc481; color: #14151a; }
-.bottom { bottom: max(18px, 3svh); }
-.bottom button { cursor: pointer; gap: 9px; font: inherit; letter-spacing: inherit; text-transform: inherit; }
-.bottom svg { transition: transform .45s; }
-.bottom button:hover svg { transform: rotate(-65deg); }
 .scene {
-  position: absolute;
+  position: fixed;
+  z-index: 5;
   inset: 0;
   overflow: hidden;
   background: #080b0e url(/ignition.webp) center / cover no-repeat;
@@ -84,32 +22,74 @@
 }
 .scene i:nth-child(3n) { top: 44%; width: 3px; }
 .scene i:nth-child(4n) { top: 61%; width: 12px; }
-@media (max-aspect-ratio: 1/1) {
-  .stage { background-size: 100% 100%, 205% 100%; }
-  .content h1 { font-size: min(25vw, 15svh); line-height: 1; max-width: 94vw; margin: .18em auto .28em; }
-  .content { top: -6svh; }
-  .actions a { padding: 13px 17px; gap: 9px; }
-  .content p, .bottom { letter-spacing: .045em; }
+.stage { width: var(--width); margin: auto; }
+.stage header, .bottom, .stage nav, .actions, .actions a, .bottom button, .resume, .flowTitle, .flowTitle span, .diagram div { display: flex; align-items: center; }
+.stage header, .bottom, .flowTitle { justify-content: space-between; }
+.stage header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.mark { font-size: 34px; font-weight: 750; line-height: 1; letter-spacing: -.09em; }
+.mark span, .content h1 span, .stage nav a:hover, .bottom button:hover, .resume:hover, .actions a:hover { color: var(--accent); }
+.stage nav { gap: clamp(14px, 3vw, 38px); color: #c3c7ca; }
+.stage nav, .resume { font-size: 14px; }
+.stage nav a { padding-block: 10px; }
+.resume { gap: 6px; }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 7%; padding: clamp(64px, 8vw, 118px) 0; }
+.location, .bottom, .flowTitle, .diagram, .modes { font-family: var(--mono); }
+.location { color: var(--accent); font-size: 13px; }
+.content h1 { font-size: clamp(48px, 6.4vw, 86px); line-height: 1.12; letter-spacing: -.075em; font-weight: 620; margin: 14px 0 4px; }
+.content h2 { color: var(--mute); font-size: clamp(26px, 3vw, 42px); line-height: 1.25; letter-spacing: -.05em; font-weight: 420; }
+.lead { font-size: clamp(16px, 1.32vw, 19px); line-height: 1.65; color: #b9bfc5; margin: 26px 0 32px; max-width: 44ch; }
+.lead strong { font-weight: 550; color: var(--ink); }
+.actions { gap: 8px; }
+.actions a { justify-content: center; width: 40px; height: 44px; color: #c1c6cb; }
+.actions svg { width: 20px; }
+.actions a:first-child { width: auto; padding: 0 17px; gap: 14px; border-radius: 7px; background: var(--accent); color: #1d150f; font-size: 14px; font-weight: 600; margin-right: 10px; }
+.actions a:first-child:hover { background: #ffc79b; }
+.bottom { padding-bottom: 20px; font-size: 12px; color: var(--mute); }
+.bottom p span { margin-inline: .55em; color: #626970; }
+.bottom button { padding-block: 12px; gap: 8px; }
+.flow { border: 1px solid #383d41; background: #15181b; border-radius: 14px; overflow: hidden; }
+.flowTitle { padding: 17px 20px; font-size: 13px; border-bottom: 1px solid var(--line); }
+.flowTitle span { gap: 10px; }
+.flowTitle svg, .flow p svg { color: var(--accent); flex-shrink: 0; }
+.flowTitle small { color: var(--mute); font-size: 11px; }
+.diagram { height: 202px; position: relative; background: radial-gradient(#ffffff14 .8px, transparent 1px) center / 15px 15px; }
+.diagram > svg { position: absolute; width: 100%; height: 100%; fill: none; stroke: #4b5057; stroke-width: 1.25; }
+.route { stroke: #ac7044; }
+.pulse { stroke: #ffd5ae; stroke-width: 2.4; stroke-dasharray: 14 548; animation: travel 3s linear infinite; }
+@keyframes travel { to { stroke-dashoffset: -562; } }
+.diagram div { position: absolute; translate: -50% -50%; background: #1e2226; border: 1px solid #41464b; border-radius: 7px; height: 42px; width: 30%; font-size: clamp(10px, 1vw, 13px); gap: 7px; justify-content: center; }
+.diagram div svg { width: 15px; color: #c3c7ca; }
+.diagram div:nth-of-type(1), .diagram div:nth-of-type(4) { left: 21%; }
+.diagram div:nth-of-type(2), .diagram div:nth-of-type(3) { left: 79%; }
+.diagram div:nth-of-type(-n+2) { top: 23.37%; }
+.diagram div:nth-of-type(n+3) { top: 76.63%; }
+.delivery { position: absolute; left: 50%; top: 76.63%; translate: -50% -50%; color: var(--accent); font-size: 11px; padding: 3px 6px; background: #15181b; }
+.diagram[data-outage="true"] div:last-of-type { color: #ff9a90; border-color: #995750; }
+.modes { display: flex; margin: 0 18px; padding: 4px; background: #0d1012; border-radius: 7px; }
+.modes button { flex: 1; color: var(--mute); font-size: 12px; padding: 9px 0; border-radius: 5px; }
+.modes button[aria-pressed=true] { color: var(--ink); background: #30353b; }
+.modes button:hover { color: var(--accent); }
+.flow p { display: flex; align-items: baseline; gap: 9px; margin: 17px 20px 20px; color: #c1c7cc; line-height: 1.55; font-size: 14px; min-height: 4.65em; }
+.flow p svg { align-self: flex-start; margin-top: 3px; }
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 56px 0 24px; }
+  .content h1 { font-size: clamp(42px, 13vw, 76px); }
+  .lead { max-width: 52ch; }
+  .diagram div { font-size: 12px; }
 }
-@media (max-height: 540px) and (orientation: landscape) {
-  .stage { height: max(320px, 100svh); }
-  .stage header { top: 4px; }
-  .bottom { bottom: 4px; }
-  .content { top: -3svh; }
-  .content h1 { font-size: 18svh; }
-  .actions a { padding: 10px 18px; }
+@media (max-width: 540px) {
+  .stage header { padding: 14px 0; }
+  .stage nav, .resume { font-size: 13px; }
+  .stage nav a:last-child { display: none; }
+  .mark { font-size: 29px; }
+  .actions { gap: 2px; }
+  .actions a:first-child { padding: 0 12px; gap: 6px; margin-right: 5px; }
+  .bottom { font-size: 10px; }
+  .bottom p span { margin: 0; }
+  .diagram div { font-size: 10px; gap: 4px; }
+  .flowTitle { padding-inline: 14px; font-size: 12px; }
+  .flow p { min-height: 6.2em; }
+  .modes { margin: 0 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bottom button, .scene { display: none; }
-}
-@media (min-aspect-ratio: 12/5) {
-  .scene { background-size: contain; }
-}
-@media (max-aspect-ratio: 9/20) {
-  .scene { background-size: 430% auto; }
-}
-.stage header, .bottom { text-shadow: 0 1px 6px #000; }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .content[data-pending] { animation: ready .85s step-end; }
-}
-@keyframes ready { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 390px) { .diagram div svg { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bottom button, .scene { display: none; } }

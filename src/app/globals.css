@@ -2,13 +2,21 @@
 
 :root {
   color-scheme: dark;
-  background: #101416;
-  color: #fff3dc;
+  --bg: #101214;
+  --ink: #f2f1ed;
+  --mute: #a9b0b6;
+  --accent: #ffb071;
+  --line: #303439;
+  --mono: var(--font-geist-mono), monospace;
+  --width: min(1120px, 89%);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-geist-sans), sans-serif;
 }
-
-::selection { background: #ff8645; color: #101416; }
-:focus-visible { outline: 2px solid #ffbc82; outline-offset: 5px; }
+::selection { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+a, button { transition: color .2s, background .2s; }
+button { cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
