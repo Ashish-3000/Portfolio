@@ -134,8 +134,8 @@ export default function Smoke() {
       sparks.push({
         x: w / 2 + (Math.random() - 0.5) * w * 0.2,
         y: h * ORIGIN_Y,
-        vx: (Math.random() - 0.5) * 160,
-        vy: -(120 + Math.random() * 200),
+        vx: (Math.random() - 0.5) * w * 1.45,
+        vy: -h * (0.2 + Math.random() * 0.77),
         age: 0,
         life: 1.2 + Math.random() * 1.6,
         r: 0.8 + Math.random() * 1.4,
@@ -156,8 +156,8 @@ export default function Smoke() {
           emitAcc -= 1;
         }
       }
-      if (t < BURST_END) {
-        sparkAcc += 35 * dt;
+      if (t > 0.3 && t < BURST_END) {
+        sparkAcc += 120 * dt;
         while (sparkAcc >= 1) {
           spawnSpark();
           sparkAcc -= 1;
@@ -184,7 +184,7 @@ export default function Smoke() {
         s.age += dt;
         if (s.age >= s.life) continue;
         s.vx *= Math.exp(-dt * 0.8);
-        s.vy += 140 * dt;
+        s.vy += h * 0.58 * dt;
         s.x += s.vx * dt;
         s.y += s.vy * dt;
         sparks[j++] = s;

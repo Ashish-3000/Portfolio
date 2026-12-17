@@ -132,3 +132,32 @@
   }
   @keyframes waitForPortrait { from { opacity: 0; } to { opacity: 1; } }
 }
+.blast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(black 66%, transparent 85%);
+}
+.blast > div {
+  position: absolute;
+  width: min(88svh, 78vw);
+  aspect-ratio: 3 / 2;
+  left: 50%;
+  bottom: 14%;
+  translate: -50%;
+  transform-origin: 50% 90%;
+  opacity: 0;
+  mask-image: radial-gradient(ellipse 52% 56%, black 70%, transparent 100%);
+}
+.blast > div + div {
+  background: url(/blast.webp) center / contain no-repeat;
+  width: min(69svh, 61vw);
+  left: 23%;
+  scale: -1 1;
+}
+.blast > div:last-child { left: 78%; bottom: 12%; scale: 1.1; }
+@media (max-aspect-ratio: 6/5) {
+  .blast { bottom: 6%; }
+  .blast > div { width: min(80svh, 134vw); }
+  .blast > div + div { width: min(62svh, 99vw); }
+}
