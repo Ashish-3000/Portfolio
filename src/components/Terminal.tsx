@@ -1,5 +1,4 @@
 import { PROFILE, PROMPT } from "../config/constants";
-import { Cmd } from "./Cmd";
 import { welcomeBanner } from "./CommandOutputs";
 import { Line, ThemeType } from "../types";
 

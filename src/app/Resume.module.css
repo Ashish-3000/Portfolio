@@ -1,0 +1,110 @@
+.resume {
+  --rule: #34231740;
+  --gutter: max(6vw, (100vw - 1120px) / 2);
+  --ease: cubic-bezier(.22, .74, .18, 1);
+  color: #201b19;
+  background: #fff3dc;
+  line-height: 1.6;
+}
+.header, .section {
+  margin-inline: var(--gutter);
+  padding-block: clamp(48px, 6vw, 96px);
+}
+.header {
+  display: grid;
+  grid-template-columns: 1fr 43%;
+  align-items: center;
+  column-gap: 6%;
+}
+.kicker, .meta, .projectNo, .stack, .backToTop, .role {
+  font: 500 clamp(11px, .95vw, 14px)/1.6 var(--font-geist-mono), monospace;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.kicker, .projectNo, .stack { color: #99391b; }
+.name, .sectionTitle {
+  font: 400 clamp(60px, 8vw, 124px)/1.12 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+}
+.name { margin: .12em 0 .2em; }
+.summary {
+  grid-area: 1 / 2 / 4;
+  font-size: clamp(20px, 2vw, 32px);
+  letter-spacing: -.035em;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.section { border-top: 1px solid var(--rule); }
+.sectionTitle {
+  font-size: clamp(36px, 4vw, 64px);
+  margin-bottom: clamp(28px, 4vw, 54px);
+}
+.job { display: grid; grid-template-columns: 43% 1fr; gap: 6%; }
+.job + .job { margin-top: 36px; }
+.jobRole, .projectTitle { font-size: clamp(21px, 2.2vw, 34px); font-weight: 600; letter-spacing: -.045em; line-height: 1.2; }
+.company { display: block; font-size: .72em; font-weight: 450; letter-spacing: -.02em; margin-block: 8px 14px; }
+.meta { color: #64544a; }
+.points { padding-left: 1.15em; list-style: disc; }
+.points li::marker { color: #ba4923; }
+.points li + li { margin-top: .5em; }
+.projects { border-bottom: 1px solid var(--rule); }
+.project { border-top: 1px solid var(--rule); }
+.projectSummary {
+  display: grid;
+  width: 100%;
+  padding: clamp(22px, 2.6vw, 38px) 0;
+  grid-template-columns: 7% 37% 1fr 42px;
+  text-align: left;
+  align-items: center;
+  cursor: pointer;
+}
+.projectSummary:focus-visible { outline-color: #943810; }
+.projectSummary svg { justify-self: end; transition: transform .45s var(--ease); }
+.projectSummary[aria-expanded="true"] svg { transform: rotate(45deg); }
+.projectTitle { transition: color .3s, transform .5s var(--ease); }
+@media (hover: hover) {
+  .projectSummary:hover .projectTitle { color: #99391b; transform: translateX(6px); }
+}
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .45s var(--ease), opacity .32s;
+}
+.panel[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
+.panel > div { overflow: hidden; }
+.projectBody { padding: 0 5% 32px 44%; }
+.stack { margin-top: 18px; }
+.footer {
+  padding: clamp(50px, 7vw, 120px) var(--gutter);
+  background: linear-gradient(#101416 0%, #101416ba 100%), url(/dusk.webp) center 75% / cover;
+  color: #fff3dc;
+}
+.footer .sectionTitle { color: #ff995e; margin-bottom: 1.2rem; font: 500 .85rem var(--font-geist-mono), monospace; letter-spacing: .1em; }
+.email, .backToTop { display: inline-flex; align-items: center; gap: .4em; transition: color .25s; }
+.email { font-size: min(6.8vw, 86px); letter-spacing: -.065em; font-weight: 500; }
+.email svg { width: .9em; height: .9em; transition: transform .45s var(--ease); }
+.email:hover svg { transform: translate(10%, -10%); }
+.backToTop { margin-top: 42px; padding-block: 12px; }
+.email:hover, .backToTop:hover { color: #ff995e; }
+@media (max-width: 760px) {
+  .header, .job { display: block; }
+  .summary { margin-top: 24px; }
+  .points { margin-top: 16px; }
+  .projectSummary { grid-template-columns: 36px 1fr 32px; row-gap: 10px; }
+  .projectText { grid-area: 2 / 2 / 3 / 4; font-size: 15px; }
+  .projectBody { padding-inline: 36px 0; font-size: 15px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .header, .job, .projects, .email {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes arrive {
+  from { transform: translateY(24px); opacity: .25; }
+  to { transform: translateY(0); opacity: 1; }
+}

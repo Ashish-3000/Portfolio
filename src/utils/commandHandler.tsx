@@ -1,6 +1,6 @@
 import { ReactElement } from "react";
 import { Line, ThemeType } from "../types";
-import { PROJECTS, PROFILE } from "../config/constants";
+import { PROJECTS } from "../config/constants";
 import { Cmd } from "../components/Cmd";
 import {
   help,
