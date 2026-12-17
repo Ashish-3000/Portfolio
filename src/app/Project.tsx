@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Link2, Plus } from "lucide-react";
+import ProjectFlow from "./ProjectFlow";
 import s from "./Resume.module.css";
 
 type ProjectProps = {
@@ -11,10 +12,11 @@ type ProjectProps = {
   stack: string;
   detail: string;
   url?: string;
+  defaultOpen: boolean;
 };
 
-export default function Project({ no, title, summary, stack, detail, url }: ProjectProps) {
-  const [open, setOpen] = useState(false);
+export default function Project({ no, title, summary, stack, detail, url, defaultOpen }: ProjectProps) {
+  const [open, setOpen] = useState(defaultOpen);
   const slug = title.toLowerCase().replaceAll(" ", "-");
   useEffect(() => {
     const reveal = () => {
@@ -36,17 +38,20 @@ export default function Project({ no, title, summary, stack, detail, url }: Proj
             <a href={`#${slug}`} onClick={() => setOpen(true)}>{title} <Link2 aria-hidden="true" /></a>
           )}
         </h3>
-        <button aria-expanded={open} aria-label={`${title} details`}
+        <button aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} flow for ${title}`}
           aria-controls={`project-${no}`} onClick={() => setOpen(!open)}>
-          <Plus aria-hidden="true" />
+          {open ? "Hide flow" : "Show flow"} <Plus size={16} aria-hidden="true" />
         </button>
         <p className={s.projectText}>{summary}</p>
       </div>
       <div className={s.panel} id={`project-${no}`} inert={!open} aria-hidden={!open}>
         <div>
           <div className={s.projectBody}>
-            <p>{detail}</p>
-            <p className={s.stack}>{stack}</p>
+            <div className={s.projectNotes}>
+              <p>{detail}</p>
+              <p className={s.stack}>{stack}</p>
+            </div>
+            <ProjectFlow slug={slug} />
           </div>
         </div>
       </div>

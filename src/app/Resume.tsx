@@ -41,7 +41,7 @@ const projects = [
     title: "Recallio",
     stack: "TypeScript · Next.js · React Native · PostgreSQL · pgvector",
     summary: "Save links from the web, phone or Chrome and ask questions about your collection.",
-    detail: "I combined keyword and vector search using reciprocal rank fusion. The model cites numbered results, and the server maps them back to saved links, discarding invalid or duplicate references.",
+    detail: "I combined keyword and vector search using reciprocal rank fusion. I gave the model numbered results to cite so it never has to reproduce a long database ID.",
     url: "https://www.recallio.app/",
   },
   {
@@ -49,7 +49,7 @@ const projects = [
     title: "True Watch Time",
     stack: "JavaScript · Chrome extension",
     summary: "See when a YouTube video will finish at your current playback speed.",
-    detail: "The extension recalculates the remaining time and estimated finish time as you seek or change speed, directly inside the YouTube player.",
+    detail: "YouTube shows time on the video timeline. I built an overlay that converts that to time on the clock and updates when you skip ahead or change speed.",
     url: "https://chromewebstore.google.com/detail/true-watch-time/ipilpgmkckmlbkecadjdbdhlhkipdnip",
   },
   {
@@ -57,14 +57,14 @@ const projects = [
     title: "TraceFlow",
     stack: "Chrome extension · Fetch · XMLHttpRequest",
     summary: "Inspect and replay HTTP requests in the tab that made them.",
-    detail: "You choose which tabs to capture. The extension skips streaming, binary and large response bodies so debugging a page doesn’t interrupt media playback.",
+    detail: "I kept capture opt-in and scoped to the tabs you choose. TraceFlow checks the response before reading its body so debugging doesn’t interrupt a live stream.",
   },
   {
     no: "04",
     title: "SubWise",
     stack: "Go · PostgreSQL · React Native",
     summary: "Track recurring payments and upcoming renewals. Currently offline.",
-    detail: "The app looks for recurring charges in bank messages on the device. Users confirm suggested subscriptions without uploading the raw SMS messages. A Go worker schedules billing reminders.",
+    detail: "I kept bank messages on the phone. Users review detected charges before adding them to a subscription calendar. A Go worker schedules billing reminders.",
   },
 ];
 
@@ -101,8 +101,8 @@ export default function Resume() {
           Projects
         </h2>
         <div className={styles.projects}>
-          {projects.map((project) => (
-            <Project key={project.title} {...project} />
+          {projects.map((project, index) => (
+            <Project defaultOpen={index === 0} key={project.title} {...project} />
           ))}
         </div>
       </section>

@@ -10,11 +10,11 @@
 .points li::marker { color: #78818a; }
 .points li + li, .skills p + p { margin-top: 14px; }
 .project { border-top: 1px solid var(--line); scroll-margin-top: 24px; }
-.projectSummary { display: grid; grid-template-columns: 6% 34% 1fr 44px; padding: 24px 0; align-items: center; }
+.projectSummary { display: grid; grid-template-columns: 6% 34% 1fr auto; padding: 24px 0; align-items: center; }
 .projectTitle a, .projectSummary button, .email, .backToTop { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; }
 .projectTitle a, .projectSummary button { position: relative; }
 .projectTitle svg { width: 18px; flex-shrink: 0; color: var(--accent); }
-.projectSummary button { grid-area: 1 / 4; width: 44px; justify-content: center; }
+.projectSummary button { grid-area: 1 / 4; justify-content: flex-end; padding-inline: 4px; font: 500 12px var(--mono); white-space: nowrap; color: var(--accent); }
 .projectSummary button svg { transition: transform .32s ease; }
 .projectSummary button[aria-expanded="true"] svg { transform: rotate(45deg); }
 .projectText { padding-right: 20px; }
@@ -22,7 +22,8 @@
 .panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s cubic-bezier(.22,.72,.18,1), opacity .28s; }
 .panel[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
 .panel > div { overflow: hidden; }
-.projectBody { padding: 0 6% 32px 40%; }
+.projectBody { display: grid; grid-template-columns: 40% 60%; padding-bottom: 38px; align-items: start; }
+.projectNotes { padding: 8px 12% 0 15%; text-wrap: pretty; }
 .stack { margin-top: 18px; }
 .job .sectionTitle { margin: 0; }
 .footer { position: relative; }
@@ -34,9 +35,23 @@
   .job { display: block; }
   .sectionTitle, .job .sectionTitle { margin-bottom: 26px; }
   .points { margin-top: 20px; }
-  .projectSummary { grid-template-columns: 32px 1fr 44px; row-gap: 8px; padding: 18px 0; }
+  .projectSummary { grid-template-columns: 28px 1fr auto; row-gap: 8px; padding: 18px 0; }
   .projectSummary button { grid-area: 1 / 3; }
   .projectText { grid-area: 2 / 2 / 3 / 4; padding: 0; }
-  .projectBody { padding-inline: 32px 0; }
+  .projectBody { grid-template-columns: 100%; gap: 20px; padding-bottom: 28px; }
+  .projectNotes { padding: 0 0 0 28px; }
+  .stack { margin-top: 10px; }
+  .projectSummary button { gap: 5px; font-size: 11px; }
+  .projectTitle a { gap: 4px; }
   .resume { font-size: 15px; }
 }
+
+@media (max-width: 410px) {
+  .projectNo { display: none; }
+  .projectSummary { grid-template-columns: 1fr auto; }
+  .projectSummary button { grid-area: 1 / 2; }
+  .projectText { grid-area: 2 / 1 / 3 / 3; }
+  .projectTitle { font-size: 19px; }
+  .projectNotes { padding: 0; }
+}
+.panel[aria-hidden="true"] * { animation-play-state: paused; }
