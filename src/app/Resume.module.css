@@ -77,7 +77,7 @@
 .stack { margin-top: 18px; }
 .footer {
   padding: clamp(50px, 7vw, 120px) var(--gutter);
-  background: linear-gradient(#101416 0%, #101416ba 100%), url(/dusk.webp) center 75% / cover;
+  background: linear-gradient(#101416 0%, #101416ba 100%), url(/horizon.webp) center 75% / cover;
   color: #fff3dc;
 }
 .footer .sectionTitle { color: #ff995e; margin-bottom: 1.2rem; font: 500 .85rem var(--font-geist-mono), monospace; letter-spacing: .1em; }
