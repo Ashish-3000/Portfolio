@@ -9,8 +9,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "John Doe — Backend Engineer",
-  description: "John Doe — Selected projects and engineering experience",
+  title: "Ashish Singh — Backend Engineer",
+  description: "Ashish Singh — Selected projects and engineering experience",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

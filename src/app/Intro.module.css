@@ -1,163 +1,96 @@
 .stage {
+  --edge: clamp(20px, 5vw, 100px);
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  height: max(360px, 100svh);
-  background: #101416;
-  --edge: clamp(20px, 4vw, 80px);
-  --size: min(63svh, 92vw);
-}
-.valley, .flash, .stage::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.valley {
-  background: url(/dusk.webp) center / 100% 100% no-repeat;
-  transform-origin: 50% 68%;
-}
-.flash { opacity: 0; background: radial-gradient(ellipse at 50% 65%, #fff6ca, #ff773550 35%, transparent 62%); }
-.stage::after {
-  content: "";
-  background: linear-gradient(transparent 77%, #101416 100%);
-}
-.stage h1 {
-  position: absolute;
-  top: 28%;
-  translate: 0 -50%;
-  width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: max(14vw, calc(var(--size) * .38));
-  font: 400 min(17vw, 22svh)/1 Anton, Impact, sans-serif;
-  text-transform: uppercase;
-  text-shadow: 0 5px 26px #321a1844;
+  place-items: center;
+  isolation: isolate;
+  height: max(430px, 100svh);
+  background: linear-gradient(#0c10144a, #1b101338 55%, transparent 74%, #0e1014 100%),
+    url(/dusk.webp) center / 100% 100% no-repeat #101416;
 }
-.stage h1 span:first-child { justify-self: end; }
-.figure {
-  position: absolute;
-  width: var(--size);
-  aspect-ratio: 1;
-  bottom: 14%;
-  left: 50%;
-  translate: -50% 0;
-  z-index: 1;
-  pointer-events: none;
-}
-.figure::before {
-  content: "";
-  position: absolute;
-  inset: 96% 22% -3%;
-  background: radial-gradient(ellipse, #06070a, transparent 70%);
-}
-/* The shoulder caps overlap the jacket so the seams stay covered during rotation. */
-.body {
-  clip-path: polygon(32% 0, 65% 0, 62.8% 23%, 60.6% 31%, 64% 39%, 100% 40%, 100% 100%, 0 100%, 0 40%, 34% 38%, 36.6% 30%, 34% 23%);
-}
-.leftArm, .rightArm {
-  position: absolute;
-  inset: 0;
-  background: url(/black-suit.webp) center / contain no-repeat;
-}
-.leftArm {
-  transform-origin: 35.5% 25%;
-  clip-path: polygon(0 16%, 34.2% 19%, 35.7% 19%, 37% 20%, 37.9% 22%, 38% 26%, 37.4% 30%, 33% 34%, 26% 37%, 0 37%);
-}
-.rightArm {
-  transform-origin: 61.5% 25%;
-  clip-path: polygon(60% 20%, 61.5% 19%, 63% 19%, 67% 17%, 100% 17%, 100% 37%, 69% 37%, 59% 30%, 58.5% 24%);
-}
-.stage header, .controls {
-  position: absolute;
-  z-index: 2;
-  inset-inline: var(--edge);
+.stage header, .bottom, .stage nav, .actions, .actions a, .bottom button {
   display: flex;
   align-items: center;
+}
+.stage header, .bottom {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
   justify-content: space-between;
+  z-index: 2;
 }
-.stage header { top: max(18px, 3svh); }
-.mark { font-size: 30px; letter-spacing: -.09em; font-weight: 900; }
-.mark span { color: #ff8645; }
-.stage nav { display: flex; gap: clamp(15px, 3vw, 55px); font-size: clamp(13px, 1.1vw, 18px); }
-.stage a, .controls button { transition: color .2s, background .2s; }
-.stage nav a:hover, .controls button:hover { color: #ff8645; }
-.controls { bottom: max(22px, 4svh); }
-.controls p { font: 500 clamp(11px, 1vw, 16px) var(--font-geist-mono), monospace; text-transform: uppercase; letter-spacing: .1em; }
-.controls a, .controls button { display: flex; align-items: center; justify-content: center; border-radius: 60px; }
-.controls a { position: absolute; left: 50%; translate: -50%; background: #fff3dc; color: #101416; gap: 16px; padding: 14px 24px; font-weight: 600; white-space: nowrap; }
-.controls a:hover { background: #ffac70; }
-.controls button { border: 1px solid #fff3dc66; width: 46px; height: 46px; cursor: pointer; }
-
-.stage nav a { padding-block: 12px; }
-.controls button { cursor: pointer; }
-.controls svg { transition: transform .45s cubic-bezier(.2,.8,.3,1); }
-.controls button:hover svg { transform: rotate(-60deg); }
-.controls a:hover svg { transform: translateY(3px); }
-@media (max-aspect-ratio: 6/5) {
-  .stage { --size: min(47svh, 96vw); }
-  .stage h1 { top: 21%; font-size: min(23vw, 16svh); display: flex; justify-content: center; gap: .16em; }
-  .figure { bottom: 18%; }
-  .valley { background-size: 158% 95%; background-position: center top; }
-  .controls { justify-content: flex-end; }
-  .controls p { position: absolute; bottom: 60px; width: 100%; text-align: center; }
+.stage header { top: max(16px, 3svh); }
+.mark { font: 400 34px/1 Anton, sans-serif; letter-spacing: -.03em; }
+.mark span, .content p span { color: #ff955b; }
+.stage nav { gap: clamp(15px, 3vw, 50px); font-size: clamp(13px, 1.15vw, 18px); }
+.stage nav a, .bottom button { padding-block: 12px; }
+.stage a, .bottom button { transition: color .24s, background-color .24s; }
+.stage nav a:hover, .bottom button:hover { color: #ff955b; }
+.content {
+  text-align: center;
+  transform: translateY(-4svh);
 }
-@media (max-aspect-ratio: 3/5) {
-  .stage h1 { top: 22%; }
-  .figure { bottom: 21%; }
-  .valley { background-size: 205% 91%; }
-  .controls { bottom: 4%; }
+.content p, .bottom {
+  font: 500 clamp(11px, 1vw, 16px)/1.5 var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
 }
-@media (max-height: 540px) and (orientation: landscape) {
-  .stage { --size: 58svh; }
-  .stage header { top: 4px; }
-  .stage h1 { top: 31%; font-size: 18svh; }
-  .figure { bottom: 17%; }
-  .controls { bottom: 8px; }
-  .controls a { padding: 10px 18px; }
-  .controls p { font-size: 10px; }
+.content p span { margin: 0 .55em; }
+.content h1 {
+  font: 400 min(16.6vw, 26svh)/1.14 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  margin: .11em 0 .2em;
+  text-shadow: 0 4px 30px #2e100c44;
 }
-@media (prefers-reduced-motion: reduce) {
-  .controls button { visibility: hidden; }
+.actions { justify-content: center; gap: 12px; }
+.actions a {
+  gap: 14px;
+  padding: 14px 24px;
+  background: #fff3dc;
+  color: #14151a;
+  border-radius: 50px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 600;
 }
-@media (max-width: 370px) and (max-height: 660px) {
-  .stage { --size: 44svh; }
-  .figure { bottom: 23%; }
-  .controls p { bottom: 55px; }
-  .controls a { padding: 12px 16px; font-size: 14px; }
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .stage[data-ready="false"] :is(h1, .figure, .controls p) {
-    animation: waitForPortrait 2s step-end;
-  }
-  @keyframes waitForPortrait { from { opacity: 0; } to { opacity: 1; } }
-}
-.blast {
+.actions a + a { background: #161417ed; color: #fff3dc; }
+.actions a:hover { background: #ffc481; color: #14151a; }
+.bottom { bottom: max(18px, 3svh); }
+.bottom button { cursor: pointer; gap: 9px; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.bottom svg { transition: transform .45s; }
+.bottom button:hover svg { transform: rotate(-65deg); }
+.film {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  mask-image: linear-gradient(black 66%, transparent 85%);
-}
-.blast > div {
-  position: absolute;
-  width: min(88svh, 78vw);
-  aspect-ratio: 3 / 2;
-  left: 50%;
-  bottom: 14%;
-  translate: -50%;
-  transform-origin: 50% 90%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   opacity: 0;
-  mask-image: radial-gradient(ellipse 52% 56%, black 70%, transparent 100%);
+  pointer-events: none;
+  background: #101416;
 }
-.blast > div + div {
-  background: url(/blast.webp) center / contain no-repeat;
-  width: min(69svh, 61vw);
-  left: 23%;
-  scale: -1 1;
+@media (max-aspect-ratio: 1/1) {
+  .stage { background-size: 100% 100%, 205% 100%; }
+  .content h1 { font-size: min(30vw, 20svh); line-height: 1; max-width: 94vw; margin: .18em auto .28em; }
+  .content { transform: translateY(-2svh); }
+  .actions a { padding: 13px 17px; gap: 9px; }
+  .content p, .bottom { letter-spacing: .045em; }
 }
-.blast > div:last-child { left: 78%; bottom: 12%; scale: 1.1; }
-@media (max-aspect-ratio: 6/5) {
-  .blast { bottom: 6%; }
-  .blast > div { width: min(80svh, 134vw); }
-  .blast > div + div { width: min(62svh, 99vw); }
+@media (max-height: 540px) and (orientation: landscape) {
+  .stage { height: max(320px, 100svh); }
+  .stage header { top: 4px; }
+  .bottom { bottom: 4px; }
+  .content { transform: none; }
+  .content h1 { font-size: 23svh; }
+  .actions a { padding: 10px 18px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .bottom button, .film { display: none; }
+}
+@media (min-aspect-ratio: 2/1) {
+  .film { object-fit: contain; }
+}
+@media (max-aspect-ratio: 9/20) {
+  .film { object-fit: contain; }
+}
+.stage header, .bottom { text-shadow: 0 1px 6px #000; }

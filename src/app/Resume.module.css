@@ -16,7 +16,7 @@
   align-items: center;
   column-gap: 6%;
 }
-.kicker, .meta, .projectNo, .stack, .backToTop, .role {
+.kicker, .meta, .projectNo, .stack, .backToTop, .socials {
   font: 500 clamp(11px, .95vw, 14px)/1.6 var(--font-geist-mono), monospace;
   letter-spacing: .075em;
   text-transform: uppercase;
@@ -28,7 +28,7 @@
 }
 .name { margin: .12em 0 .2em; }
 .summary {
-  grid-area: 1 / 2 / 4;
+  grid-column: 2;
   font-size: clamp(20px, 2vw, 32px);
   letter-spacing: -.035em;
   line-height: 1.36;
@@ -42,7 +42,7 @@
 .job { display: grid; grid-template-columns: 43% 1fr; gap: 6%; }
 .job + .job { margin-top: 36px; }
 .jobRole, .projectTitle { font-size: clamp(21px, 2.2vw, 34px); font-weight: 600; letter-spacing: -.045em; line-height: 1.2; }
-.company { display: block; font-size: .72em; font-weight: 450; letter-spacing: -.02em; margin-block: 8px 14px; }
+.company { display: block; font-size: clamp(17px, 1.5vw, 25px); font-weight: 450; letter-spacing: -.02em; margin-block: 8px 14px; }
 .meta { color: #64544a; }
 .points { padding-left: 1.15em; list-style: disc; }
 .points li::marker { color: #ba4923; }
@@ -82,7 +82,7 @@
 }
 .footer .sectionTitle { color: #ff995e; margin-bottom: 1.2rem; font: 500 .85rem var(--font-geist-mono), monospace; letter-spacing: .1em; }
 .email, .backToTop { display: inline-flex; align-items: center; gap: .4em; transition: color .25s; }
-.email { font-size: min(6.8vw, 86px); letter-spacing: -.065em; font-weight: 500; }
+.email { font-size: min(5.55vw, 76px); letter-spacing: -.065em; font-weight: 500; }
 .email svg { width: .9em; height: .9em; transition: transform .45s var(--ease); }
 .email:hover svg { transform: translate(10%, -10%); }
 .backToTop { margin-top: 42px; padding-block: 12px; }
@@ -97,7 +97,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .header, .job, .projects, .email {
+    .header, .job, .projects {
       animation: arrive linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 45%;
@@ -107,4 +107,13 @@
 @keyframes arrive {
   from { transform: translateY(24px); opacity: .25; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+.skills p + p { margin-top: 12px; }
+.socials { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 22px; }
+.socials a:hover { color: #ff995e; }
+.projectLink { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.projectLink:focus-visible { outline-color: #943810; }
+@media (max-width: 760px) {
+  .job .sectionTitle { margin-bottom: 18px; }
 }

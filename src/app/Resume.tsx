@@ -4,23 +4,33 @@ import styles from "./Resume.module.css";
 
 const experience = [
   {
-    role: "Senior Backend Engineer",
-    company: "Northwind Labs",
-    period: "2022 — Present",
-    place: "Remote",
+    role: "SDE II",
+    company: "Apna",
+    period: "Nov 2025 — Present",
     points: [
-      "Maintained 99.95% uptime for the payments API over 18 months.",
-      "Cut p95 latency on the ledger service from 480 ms to 120 ms.",
+      "Built a write path for roughly 340,000 job applications a day. An outbox, background worker and idempotent request IDs protect against lost or duplicate applications during outages.",
+      "Cut average PostgreSQL read latency from about 4 seconds to 15–30 ms by caching frequent reads, tuning the connection pool and removing retries that amplified load.",
+      "Migrated five job endpoints from Django to Go, gradually moving all 100,000 daily requests from Android and web clients to the new service.",
+      "Moved 600,000 daily job emails to SendGrid using Kafka, signed application links and a phased rollout.",
+      "Shipped AI mock interviews for over 2,000 candidates a day, including language scoring and asynchronous WhatsApp reports.",
     ],
   },
   {
-    role: "Backend Engineer",
-    company: "Harbor Systems",
-    period: "2019 — 2022",
-    place: "Austin, TX",
+    role: "Software Developer",
+    company: "project44",
+    period: "Aug 2023 — May 2025",
     points: [
-      "Built the event pipeline that feeds analytics from 40+ services.",
-      "Led the move from a monolith to four independently deployed services.",
+      "Built the webhook ingestion path for over 60,000 proof-of-delivery files a day using Kinesis, Lambda and Java. Streamed large files and filtered duplicates.",
+      "Created a reusable framework for 20+ logistics integrations across REST, SOAP and webhooks. The team adopted my CloudWatch monitoring setup across its services.",
+      "Built a Gemini assistant that explained JSON mappings to support staff, cutting the need for engineering help by about half.",
+    ],
+  },
+  {
+    role: "Software Development Engineer",
+    company: "Amazon",
+    period: "Jul 2022 — Mar 2023",
+    points: [
+      "Built the REST APIs and web interface for on-demand CSV exports so business teams could download reports without asking engineering.",
     ],
   },
 ];
@@ -28,41 +38,48 @@ const experience = [
 const projects = [
   {
     no: "01",
-    title: "Ledgerline",
-    stack: "TypeScript · Postgres · Kafka",
-    summary: "Event-sourced billing ledger with idempotent writes.",
-    detail:
-      "Append-only event store with snapshots every 500 events. Consumers replay from offsets, so reports can be rebuilt without touching production tables.",
+    title: "Recallio",
+    stack: "TypeScript · Next.js · React Native · PostgreSQL · pgvector",
+    summary: "Save links from the web, phone or Chrome and ask questions about your collection.",
+    detail: "I combined keyword and vector search using reciprocal rank fusion. The model cites numbered results, and the server maps them back to saved links, discarding invalid or duplicate references.",
+    url: "https://www.recallio.app/",
+    link: "Visit Recallio",
   },
   {
     no: "02",
-    title: "Quayside",
-    stack: "Go · Redis · SQS",
-    summary: "Webhook delivery with signed payloads and backoff.",
-    detail:
-      "Per-endpoint queues, exponential retry capped at 24 hours, and a dead-letter view. Stable delivery IDs let receivers recognize retries.",
+    title: "True Watch Time",
+    stack: "JavaScript · Chrome extension",
+    summary: "See when a YouTube video will finish at your current playback speed.",
+    detail: "The extension recalculates the remaining time and estimated finish time as you seek or change speed, directly inside the YouTube player.",
+    url: "https://chromewebstore.google.com/detail/true-watch-time/ipilpgmkckmlbkecadjdbdhlhkipdnip",
+    link: "Chrome Web Store",
   },
   {
     no: "03",
-    title: "Tidewater",
-    stack: "Python · Airflow · BigQuery",
-    summary: "Nightly pipeline that syncs CRM data into the warehouse.",
-    detail:
-      "Incremental loads keyed on updated_at, schema checks before each run, and alerts on row-count drift larger than 2%.",
+    title: "TraceFlow",
+    stack: "Chrome extension · Fetch · XMLHttpRequest",
+    summary: "Inspect and replay HTTP requests in the tab that made them.",
+    detail: "You choose which tabs to capture. The extension skips streaming, binary and large response bodies so debugging a page doesn’t interrupt media playback.",
+  },
+  {
+    no: "04",
+    title: "SubWise",
+    stack: "Go · PostgreSQL · React Native",
+    summary: "Track recurring payments and upcoming renewals. Currently offline.",
+    detail: "The app looks for recurring charges in bank messages on the device. Users confirm suggested subscriptions without uploading the raw SMS messages. A Go worker schedules billing reminders.",
   },
 ];
 
 export default function Resume() {
   return (
-    <section id="resume" className={styles.resume} aria-labelledby="resume-name">
+    <section id="resume" className={styles.resume} aria-label="Résumé">
       <header className={styles.header}>
-        <p className={styles.kicker}>Résumé</p>
-        <h2 id="resume-name" className={styles.name}>
-          John Doe
-        </h2>
-        <p className={styles.role}>Backend Engineer</p>
+        <div>
+          <p className={styles.kicker}>Bengaluru, India</p>
+          <h2 className={styles.name}>Backend<br />Engineer</h2>
+        </div>
         <p className={styles.summary}>
-          I build payment APIs and event pipelines. For the past seven years, I’ve worked with Go, Python and TypeScript.
+          I’m Ashish. At Apna, I work on what happens after someone taps Apply, from keeping applications safe during outages to delivering interview feedback.
         </p>
       </header>
 
@@ -78,9 +95,7 @@ export default function Resume() {
                   {job.role} <span className={styles.company}>{job.company}</span>
                 </h4>
                 <p className={styles.meta}>
-                  <time>{job.period}</time>
-                  <span aria-hidden="true"> / </span>
-                  <span>{job.place}</span>
+                  {job.period}
                 </p>
               </div>
               <ul className={styles.points}>
@@ -104,13 +119,37 @@ export default function Resume() {
         </div>
       </section>
 
+      <section className={styles.section} aria-label="Skills and education">
+        <div className={styles.job}>
+          <h3 className={styles.sectionTitle}>Skills</h3>
+          <div className={styles.skills}>
+            <p>Go, Java, TypeScript, JavaScript, Dropwizard, Node.js, React and Next.js</p>
+            <p>PostgreSQL, Redis, Kafka, Elasticsearch, AWS Lambda, Kinesis and CloudWatch</p>
+            <p>Distributed systems, API design, observability, retrieval and LLM evaluation</p>
+          </div>
+        </div>
+        <div className={styles.job}>
+          <h3 className={styles.sectionTitle}>Education</h3>
+          <div>
+            <p className={styles.jobRole}>Army Institute of Technology, Pune</p>
+            <p className={styles.company}>B.E. in Information Technology</p>
+            <p className={styles.meta}>July 2022 · 9.28 CGPA</p>
+          </div>
+        </div>
+      </section>
+
       <footer id="contact" className={styles.footer}>
         <h3 className={styles.sectionTitle}>Contact</h3>
         <p>
-          <a href="mailto:john.doe@example.com" className={styles.email}>
-            john.doe@example.com <ArrowUpRight aria-hidden="true" />
+          <a href="mailto:ashish02singh03@gmail.com" className={styles.email}>
+            ashish02singh03@gmail.com <ArrowUpRight aria-hidden="true" />
           </a>
         </p>
+        <div className={styles.socials}>
+          <a href="https://github.com/Ashish-3000">GitHub</a>
+          <a href="https://www.linkedin.com/in/ashish-sing/">LinkedIn</a>
+          <a href="/Ashish-Singh.pdf">Résumé PDF</a>
+        </div>
         <a href="#top" className={styles.backToTop}>
           Back to top <ArrowUp size={16} aria-hidden="true" />
         </a>

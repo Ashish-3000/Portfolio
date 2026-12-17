@@ -10,9 +10,11 @@ type ProjectProps = {
   summary: string;
   stack: string;
   detail: string;
+  url?: string;
+  link?: string;
 };
 
-export default function Project({ no, title, summary, stack, detail }: ProjectProps) {
+export default function Project({ no, title, summary, stack, detail, url, link }: ProjectProps) {
   const [open, setOpen] = useState(false);
   return (
     <article className={s.project}>
@@ -25,11 +27,12 @@ export default function Project({ no, title, summary, stack, detail }: ProjectPr
           <Plus aria-hidden="true" />
         </button>
       </h4>
-      <div className={s.panel} id={`project-${no}`} aria-hidden={!open}>
+      <div className={s.panel} id={`project-${no}`} inert={!open} aria-hidden={!open}>
         <div>
           <div className={s.projectBody}>
             <p>{detail}</p>
             <p className={s.stack}>{stack}</p>
+            {url && <a className={s.projectLink} href={url}>{link} ↗</a>}
           </div>
         </div>
       </div>
