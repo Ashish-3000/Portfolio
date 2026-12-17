@@ -82,9 +82,9 @@
 }
 .footer .sectionTitle { color: #ff995e; margin-bottom: 1.2rem; font: 500 .85rem var(--font-geist-mono), monospace; letter-spacing: .1em; }
 .email, .backToTop { display: inline-flex; align-items: center; gap: .4em; transition: color .25s; }
-.email { font-size: min(5.55vw, 76px); letter-spacing: -.065em; font-weight: 500; }
+.email { min-height: 48px; font-size: clamp(26px, 3vw, 44px); letter-spacing: -.04em; font-weight: 500; }
 .email svg { width: .9em; height: .9em; transition: transform .45s var(--ease); }
-.email:hover svg { transform: translate(10%, -10%); }
+.email:hover svg { transform: rotate(-8deg); }
 .backToTop { margin-top: 42px; padding-block: 12px; }
 .email:hover, .backToTop:hover { color: #ff995e; }
 @media (max-width: 760px) {

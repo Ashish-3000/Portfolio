@@ -1,5 +1,5 @@
 import Project from "./Project";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+import { Mail, ArrowUp } from "lucide-react";
 import styles from "./Resume.module.css";
 
 const experience = [
@@ -142,7 +142,7 @@ export default function Resume() {
         <h3 className={styles.sectionTitle}>Contact</h3>
         <p>
           <a href="mailto:ashish02singh03@gmail.com" className={styles.email}>
-            ashish02singh03@gmail.com <ArrowUpRight aria-hidden="true" />
+            <Mail aria-hidden="true" strokeWidth={1.6} /> Email me
           </a>
         </p>
         <div className={styles.socials}>
