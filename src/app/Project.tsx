@@ -51,7 +51,7 @@ export default function Project({ no, title, summary, stack, detail, url, defaul
               <p>{detail}</p>
               <p className={s.stack}>{stack}</p>
             </div>
-            <ProjectFlow slug={slug} />
+            <ProjectFlow slug={slug} open={open} />
           </div>
         </div>
       </div>
