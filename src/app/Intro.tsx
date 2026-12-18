@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { ArrowDownRight, ArrowUpRight, Play, Github, Linkedin, Mail } from "lucide-react";
 import { animate } from "motion/mini";
-import ApplyFlow from "./ApplyFlow";
 import s from "./Intro.module.css";
 
 export default function Intro() {
@@ -112,6 +111,8 @@ export default function Intro() {
           <p className={s.location}>Bengaluru, India</p>
           <h1>Ashish Singh<span>.</span></h1>
           <h2>Backend Engineer</h2>
+        </div>
+        <div>
           <p className={s.lead}>I build reliable APIs and event pipelines. At Apna, I designed the write path for <strong>about 340,000 applications a day</strong>.</p>
           <div className={s.actions}>
             <a href="#projects">View projects <ArrowDownRight size={18} /></a>
@@ -120,7 +121,6 @@ export default function Intro() {
             <a href="mailto:ashish02singh03@gmail.com" aria-label="Email Ashish"><Mail /></a>
           </div>
         </div>
-        <ApplyFlow />
       </div>
       <div ref={scene} className={s.scene} aria-hidden="true" hidden>
         <div data-light />
